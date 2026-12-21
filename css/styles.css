@@ -115,7 +115,7 @@ ul, ol { list-style: none; }
 .logo { margin-right: auto; }
 /* The header logo carries "House of Kalapalika", so it stays large: 112px tall,
    or as wide as a phone allows beside the basket and menu buttons. */
-.logo img { height: auto; width: min(258px, calc(100vw - 168px)); }
+.logo img { height: auto; width: min(295px, calc(100vw - 168px)); }
 @media (max-width: 767px) { :root { --header: 104px; } }
 .site-nav { display: none; gap: var(--s-400); }
 .site-nav a, .menu-panel a { text-decoration: none; }

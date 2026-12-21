@@ -8,17 +8,10 @@ Contact details live in js/config.js and need no build."""
 import html, json, os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
-# Header logo: the kit's horizontal lockup with "House of Kalapalika" made 30% larger and
-# bolder (the user's request; the kit file itself is unchanged). The tagline is the third
-# path; it keeps its left edge under the D and grows downwards and to the right.
-def header_logo():
-    s = open(f"{ROOT}/../logo/kit/svg/deh-horizontal-on-cream.svg").read()
-    paths = re.findall(r"<path [^>]*/>", s)
-    tag = paths[2].replace("<path ", '<path stroke="#7E1A26" stroke-width="1.1" stroke-linejoin="round" transform="translate(201.33 192) scale(1.3) translate(-201.33 -196)" ', 1)
-    s = s.replace(paths[2], tag)
-    s = re.sub(r'viewBox="0 0 [\d.]+ 244.00" width="[\d.]+"', 'viewBox="0 0 562 244" width="562"', s)
-    open(f"{ROOT}/assets/brand/deh-header-logo.svg", "w").write(s)
-header_logo()
+# Header logo: the kit's horizontal lockup with a larger, bold "House of Kalapalika"
+# (logo/kit/svg/deh-horizontal-bold-tagline-on-cream.svg, made by the kit's build_bold_tagline.py).
+import shutil
+shutil.copy2(f"{ROOT}/../logo/kit/svg/deh-horizontal-bold-tagline-on-cream.svg", f"{ROOT}/assets/brand/")
 e = html.escape
 NL = "\n"
 
@@ -98,7 +91,7 @@ def page(file, title, desc, body, head="", current="", index=True):
 
   <header class="site-header">
     <div class="container">
-      <a class="logo" href="index.html" aria-label="Deh, home"><img src="assets/brand/deh-header-logo.svg" alt="Deh, House of Kalapalika" width="562" height="244"></a>
+      <a class="logo" href="index.html" aria-label="Deh, home"><img src="assets/brand/deh-horizontal-bold-tagline-on-cream.svg" alt="Deh, House of Kalapalika" width="642" height="244"></a>
       <nav class="site-nav" aria-label="Main">{nav()}</nav>
       <button class="icon-btn bag-btn" type="button" data-open-bag aria-label="Open basket, 0 items"><i class="ph ph-shopping-bag" aria-hidden="true"></i><span class="bag-count" data-bag-count aria-hidden="true" hidden>0</span></button>
       <button class="icon-btn menu-btn" type="button" data-open-menu aria-label="Open menu"><i class="ph ph-list" aria-hidden="true"></i></button>
