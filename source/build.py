@@ -5,7 +5,7 @@
 Edit names, prices, pictures and words HERE, not in the .html files:
 the .html files are overwritten each time this runs.
 Contact details live in js/config.js and need no build."""
-import html, json, os, re
+import hashlib, html, json, os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 # Header logo: the kit's horizontal lockup with a larger, bold "House of Kalapalika"
@@ -14,6 +14,10 @@ import shutil
 shutil.copy2(f"{ROOT}/../logo/kit/svg/deh-horizontal-bold-tagline-on-cream.svg", f"{ROOT}/assets/brand/")
 e = html.escape
 NL = "\n"
+
+def V(rel):
+    """rel?v=<content hash>, so browsers fetch a file again as soon as it changes (GitHub Pages lets them keep old copies for 10 minutes)."""
+    return f"{rel}?v={hashlib.md5(open(f'{ROOT}/{rel}', 'rb').read()).hexdigest()[:8]}"
 
 # ------------------------------------------------------------------ products
 SOAP_USE = ["Wet the bar and work it into a lather in your hands or on a soft cloth.",
@@ -92,6 +96,12 @@ def rupees(n): return f"₹{n:,}"
 FULL = lambda p: p["sizes"]["full"][1]
 TRIAL = lambda p: p["sizes"]["trial"][1]
 
+# ------------------------------------------------------------------ data for the basket and quick view
+shop = {k: dict(name=p["name"], code=p["code"], url=p["url"], description=p["description"],
+                sizes={s: dict(label=SIZE[s][0], shape=SIZE[s][1], price=c, image=V(PICS % f"{k}-{s}")) for s, c in sorted(p["sizes"].values(), key=lambda x: -int(x[0]))})
+        for k, p in PRODUCTS.items()}
+open(f"{ROOT}/js/products.js", "w").write("/* Built by source/build.py. Edit that file, not this one. */\nwindow.DEH_PRODUCTS = " + json.dumps(shop, indent=2, ensure_ascii=False) + ";\n")
+
 # ------------------------------------------------------------------ shared pieces
 NAV = [("Soaps", "index.html#soaps"), ("Body butters", "index.html#body-butters"), ("Why Deh ?", "index.html#why"), ("Reviews", "index.html#reviews")]
 
@@ -119,14 +129,14 @@ def page(file, title, desc, body, head="", current="", index=True):
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="fonts/TiroDevanagariHindi-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="css/styles.css">{head}
+  <link rel="stylesheet" href="{V("css/styles.css")}">{head}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="container">
-      <a class="logo" href="index.html" aria-label="Deh, home"><img src="assets/brand/deh-horizontal-bold-tagline-on-cream.svg" alt="Deh, House of Kalapalika" width="642" height="244"></a>
+      <a class="logo" href="index.html" aria-label="Deh, home"><img src="{V("assets/brand/deh-horizontal-bold-tagline-on-cream.svg")}" alt="Deh, House of Kalapalika" width="642" height="244"></a>
       <nav class="site-nav" aria-label="Main">{nav()}</nav>
       <button class="icon-btn bag-btn" type="button" data-open-bag aria-label="Open basket, 0 items"><i class="ph ph-shopping-bag" aria-hidden="true"></i><span class="bag-count" data-bag-count aria-hidden="true" hidden>0</span></button>
       <button class="icon-btn menu-btn" type="button" data-open-menu aria-label="Open menu"><i class="ph ph-list" aria-hidden="true"></i></button>
@@ -178,16 +188,16 @@ def page(file, title, desc, body, head="", current="", index=True):
   </dialog>
   <div class="toast" data-toast role="status"><span data-toast-text></span><button class="link-btn" type="button" data-open-bag>View basket</button></div>
 
-  <script src="js/config.js"></script>
-  <script src="js/products.js"></script>
-  <script src="js/main.js"></script>
+  <script src="{V("js/config.js")}"></script>
+  <script src="{V("js/products.js")}"></script>
+  <script src="{V("js/main.js")}"></script>
 </body>
 </html>
 """
     open(f"{ROOT}/{file}", "w").write(out)
 
 def ld(data): return f'\n  <script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
-def pic(name, alt="", lazy=True, w=640, h=640, extra=""): return f'<img {extra}src="{PICS % name}" alt="{e(alt)}" width="{w}" height="{h}"{" loading=lazy" if lazy else ""}>'
+def pic(name, alt="", lazy=True, w=640, h=640, extra=""): return f'<img {extra}src="{V(PICS % name)}" alt="{e(alt)}" width="{w}" height="{h}"{" loading=lazy" if lazy else ""}>'
 
 def sizes(p, name):
     return f"""<fieldset class="sizes"><legend>Size</legend>{"".join(
@@ -389,7 +399,7 @@ def soap_page(k, title, desc):
       <section class="buy" data-product="{k}" aria-labelledby="product-title">
         <div class="gallery">
           {pic(shots[0][0], shots[0][1], False, extra='data-main-pic ')}
-          <div class="thumbs" role="group" aria-label="Pictures">{"".join(f'<button type="button" data-pic="{PICS % s}" data-alt="{e(a)}" aria-label="Show {e(a)}" aria-pressed="{"true" if i == 0 else "false"}">{pic(s, "", False)}</button>' for i, (s, a) in enumerate(shots))}</div>
+          <div class="thumbs" role="group" aria-label="Pictures">{"".join(f'<button type="button" data-pic="{V(PICS % s)}" data-alt="{e(a)}" aria-label="Show {e(a)}" aria-pressed="{"true" if i == 0 else "false"}">{pic(s, "", False)}</button>' for i, (s, a) in enumerate(shots))}</div>
         </div>
         <div class="buy-info">
           <h1 class="heading-2" id="product-title">{e(p["name"])}</h1>
@@ -504,9 +514,4 @@ page("404.html", "Page not found | Deh", "This page could not be found.", f"""  
       <a class="btn btn-primary" href="index.html">Back to the shop</a>
     </div>""", index=False)
 
-# ------------------------------------------------------------------ data for the basket and quick view
-shop = {k: dict(name=p["name"], code=p["code"], url=p["url"], description=p["description"],
-                sizes={s: dict(label=SIZE[s][0], shape=SIZE[s][1], price=c, image=PICS % f"{k}-{s}") for s, c in sorted(p["sizes"].values(), key=lambda x: -int(x[0]))})
-        for k, p in PRODUCTS.items()}
-open(f"{ROOT}/js/products.js", "w").write("/* Built by source/build.py. Edit that file, not this one. */\nwindow.DEH_PRODUCTS = " + json.dumps(shop, indent=2, ensure_ascii=False) + ";\n")
 print("Built", len([f for f in os.listdir(ROOT) if f.endswith(".html")]), "pages")

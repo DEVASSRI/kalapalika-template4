@@ -10,13 +10,13 @@ window.DEH_PRODUCTS = {
         "label": "Full bar 100g",
         "shape": "Rectangular",
         "price": 210,
-        "image": "assets/products/honey-oats-100.svg"
+        "image": "assets/products/honey-oats-100.svg?v=0762976d"
       },
       "30": {
         "label": "Trial bar 30g",
         "shape": "Oval",
         "price": 70,
-        "image": "assets/products/honey-oats-30.svg"
+        "image": "assets/products/honey-oats-30.svg?v=eba36379"
       }
     }
   },
@@ -30,13 +30,13 @@ window.DEH_PRODUCTS = {
         "label": "Full bar 100g",
         "shape": "Rectangular",
         "price": 210,
-        "image": "assets/products/orange-cinnamon-100.svg"
+        "image": "assets/products/orange-cinnamon-100.svg?v=9b72434f"
       },
       "30": {
         "label": "Trial bar 30g",
         "shape": "Oval",
         "price": 70,
-        "image": "assets/products/orange-cinnamon-30.svg"
+        "image": "assets/products/orange-cinnamon-30.svg?v=778f2dd5"
       }
     }
   },
@@ -50,13 +50,13 @@ window.DEH_PRODUCTS = {
         "label": "Full bar 100g",
         "shape": "Rectangular",
         "price": 210,
-        "image": "assets/products/shea-peppermint-100.svg"
+        "image": "assets/products/shea-peppermint-100.svg?v=77a1fde8"
       },
       "30": {
         "label": "Trial bar 30g",
         "shape": "Oval",
         "price": 70,
-        "image": "assets/products/shea-peppermint-30.svg"
+        "image": "assets/products/shea-peppermint-30.svg?v=cfdf5a61"
       }
     }
   },
@@ -70,13 +70,13 @@ window.DEH_PRODUCTS = {
         "label": "Full bar 100g",
         "shape": "Rectangular",
         "price": 250,
-        "image": "assets/products/carrot-turmeric-100.svg"
+        "image": "assets/products/carrot-turmeric-100.svg?v=7f571bc3"
       },
       "30": {
         "label": "Trial bar 30g",
         "shape": "Oval",
         "price": 85,
-        "image": "assets/products/carrot-turmeric-30.svg"
+        "image": "assets/products/carrot-turmeric-30.svg?v=6a31cec9"
       }
     }
   },
@@ -90,13 +90,13 @@ window.DEH_PRODUCTS = {
         "label": "Full bar 100g",
         "shape": "Rectangular",
         "price": 250,
-        "image": "assets/products/rose-clove-100.svg"
+        "image": "assets/products/rose-clove-100.svg?v=ebfca8bf"
       },
       "30": {
         "label": "Trial bar 30g",
         "shape": "Oval",
         "price": 85,
-        "image": "assets/products/rose-clove-30.svg"
+        "image": "assets/products/rose-clove-30.svg?v=89227789"
       }
     }
   }
