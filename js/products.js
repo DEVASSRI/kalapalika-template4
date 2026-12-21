@@ -2,6 +2,7 @@
 window.DEH_PRODUCTS = {
   "honey-oats": {
     "name": "Honey & Oats Soap",
+    "code": "SCP-BHO0002",
     "url": "honey-oats-soap.html",
     "description": "A handmade bar of raw honey, whole rolled oats, cold pressed olive oil and beeswax, made for dry and sensitive skin.",
     "sizes": {
@@ -21,6 +22,7 @@ window.DEH_PRODUCTS = {
   },
   "orange-cinnamon": {
     "name": "Orange Cinnamon Soap",
+    "code": "SCP-OCA0003",
     "url": "orange-cinnamon-soap.html",
     "description": "A handmade bar of orange, cinnamon and mango butter, for a warm and bright start to the daily bath.",
     "sizes": {
@@ -35,6 +37,66 @@ window.DEH_PRODUCTS = {
         "shape": "Oval",
         "price": 70,
         "image": "assets/products/orange-cinnamon-30.svg"
+      }
+    }
+  },
+  "shea-peppermint": {
+    "name": "Shea Butter Olive Oil Peppermint Soap",
+    "code": "SCP-SOP0001",
+    "url": "shea-butter-olive-oil-peppermint-soap.html",
+    "description": "A handmade bar of shea butter, olive oil and peppermint, made for dry skin, with a fresh, cool feel.",
+    "sizes": {
+      "100": {
+        "label": "Full bar 100g",
+        "shape": "Rectangular",
+        "price": 210,
+        "image": "assets/products/shea-peppermint-100.svg"
+      },
+      "30": {
+        "label": "Trial bar 30g",
+        "shape": "Oval",
+        "price": 70,
+        "image": "assets/products/shea-peppermint-30.svg"
+      }
+    }
+  },
+  "carrot-turmeric": {
+    "name": "Carrot Turmeric Bergamot Soap",
+    "code": "SHP-CTB0004",
+    "url": "carrot-turmeric-bergamot-soap.html",
+    "description": "A handmade bar of carrot, turmeric and bergamot, for all skin types, with a pleasant fragrance.",
+    "sizes": {
+      "100": {
+        "label": "Full bar 100g",
+        "shape": "Rectangular",
+        "price": 250,
+        "image": "assets/products/carrot-turmeric-100.svg"
+      },
+      "30": {
+        "label": "Trial bar 30g",
+        "shape": "Oval",
+        "price": 85,
+        "image": "assets/products/carrot-turmeric-30.svg"
+      }
+    }
+  },
+  "rose-clove": {
+    "name": "Rose Clove Soap",
+    "code": "SCP-RC0005",
+    "url": "rose-clove-soap.html",
+    "description": "A handmade bar of rose and clove, for all skin types, with a fragrance that keeps you fresh for longer.",
+    "sizes": {
+      "100": {
+        "label": "Full bar 100g",
+        "shape": "Rectangular",
+        "price": 250,
+        "image": "assets/products/rose-clove-100.svg"
+      },
+      "30": {
+        "label": "Trial bar 30g",
+        "shape": "Oval",
+        "price": 85,
+        "image": "assets/products/rose-clove-30.svg"
       }
     }
   }

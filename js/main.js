@@ -204,7 +204,7 @@
       // curing counter
       if (!cureDay) return;
       const cure = clamp((k - 8.6) / 1.2);
-      cureDay.textContent = "Day " + Math.round(cure * 14);
+      cureDay.textContent = "Day " + Math.round(cure * (+cureDay.dataset.cureDay || 14));
       cureBar.style.transform = `scaleX(${cure})`;
     };
 
@@ -284,7 +284,7 @@
   const total = () => Object.entries(basket).reduce((s, [id, q]) => s + lookup(id).price * q, 0);
 
   const orderText = () => {
-    const lines = Object.entries(basket).map(([id, q]) => { const i = lookup(id); return `${q} x ${i.title}, ${i.label} (${rupees(i.price * q)})`; });
+    const lines = Object.entries(basket).map(([id, q]) => { const i = lookup(id); return `${q} x ${i.title} [${i.code}], ${i.label} (${rupees(i.price * q)})`; });
     return `Hello Deh, I would like to order:\n${lines.join("\n")}\nTotal: ${rupees(total())}, free delivery`;
   };
 
@@ -309,6 +309,7 @@
           <div>
             <h3 class="title-2">${esc(i.title)}</h3>
             <p class="caption-2">${i.label}, ${rupees(i.price)}</p>
+            <p class="caption-2 code">Product code ${i.code}</p>
             <div class="qty">
               <button class="icon-btn" type="button" data-step="-1" data-id="${id}" aria-label="One less ${name}"><i class="ph ph-minus" aria-hidden="true"></i></button>
               <output aria-label="Quantity">${q}</output>
@@ -361,6 +362,7 @@
         <img data-main-pic src="${firstItem.image}" alt="${esc(p.name)}, ${firstItem.label}" width="640" height="640">
         <div>
           <h2 class="heading-5">${esc(p.name)}</h2>
+          <p class="body-6 code">Product code ${p.code}</p>
           <p>${esc(p.description)}</p>
           <p class="title-1 price" data-price>${rupees(firstItem.price)}</p>
           <fieldset class="sizes"><legend>Size</legend>${sizes.map(([s, i]) => `

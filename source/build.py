@@ -23,28 +23,60 @@ PATCH = "Every skin is different. Try the bar on a small patch of skin first, an
 
 PRODUCTS = {
     "honey-oats": dict(
-        kind="soap", name="Honey & Oats Soap", url="honey-oats-soap.html",
+        kind="soap", name="Honey & Oats Soap", url="honey-oats-soap.html", code="SCP-BHO0002", process="Cold pressed", cure_days=14,
         card="Raw honey and whole rolled oats, for dry and sensitive skin.",
         description="A handmade bar of raw honey, whole rolled oats, cold pressed olive oil and beeswax, made for dry and sensitive skin.",
         cover="honey-oats-box", sizes=dict(full=("100", 210), trial=("30", 70)),
-        ticks=["Made for dry and sensitive skin", "Made by cold process and cured for two weeks", "Natural ingredients, as in every Deh product"],
+        ticks=["Made for dry and sensitive skin", "Cold pressed and cured for two weeks", "Natural ingredients, as in every Deh product"],
         ingredients=[("Cold pressed olive oil", "The base of the bar, chosen for a mild lather on dry skin."),
                      ("Raw honey", "Stirred into the oil for a soft, creamy feel."),
                      ("Whole rolled oats", "A gentle texture you can see in every bar."),
                      ("Beeswax", "Helps the bar stay firm, so it lasts longer in your soap dish.")],
         suits="Made for dry and sensitive skin.",
-        facts=[("Process", "Cold process, made by hand"), ("Curing", "Two weeks")]),
+        facts=[("Process", "Cold pressed, made by hand"), ("Curing", "Two weeks")]),
     "orange-cinnamon": dict(
-        kind="soap", name="Orange Cinnamon Soap", url="orange-cinnamon-soap.html",
+        kind="soap", name="Orange Cinnamon Soap", url="orange-cinnamon-soap.html", code="SCP-OCA0003", process="Cold pressed", cure_days=21,
         card="Orange and cinnamon, softened with mango butter.",
         description="A handmade bar of orange, cinnamon and mango butter, for a warm and bright start to the daily bath.",
         cover="orange-cinnamon-box", sizes=dict(full=("100", 210), trial=("30", 70)),
-        ticks=["Orange, cinnamon and mango butter", "Made by hand at House of Kalapalika", "Natural ingredients, as in every Deh product"],
+        ticks=["Orange, cinnamon and mango butter", "Cold pressed and cured for three weeks", "Natural ingredients, as in every Deh product"],
         ingredients=[("Orange", "The bright, fresh side of the bar."),
                      ("Cinnamon", "A warm spice that balances the orange."),
                      ("Mango butter", "A rich plant butter, chosen for a creamy feel.")],
         suits="Made for everyday bathing. Cinnamon and orange can be strong for very sensitive skin, so start with the 30g trial bar and a patch test. If your skin reacts easily, look at Honey & Oats first.",
-        facts=[("Process", "Made by hand")]),
+        facts=[("Process", "Cold pressed, made by hand"), ("Curing", "Three weeks")]),
+    "shea-peppermint": dict(
+        kind="soap", name="Shea Butter Olive Oil Peppermint Soap", url="shea-butter-olive-oil-peppermint-soap.html", code="SCP-SOP0001", process="Cold pressed", cure_days=21,
+        card="Shea butter and olive oil with peppermint, for dry skin and a fresh, cool feel.",
+        description="A handmade bar of shea butter, olive oil and peppermint, made for dry skin, with a fresh, cool feel.",
+        cover="shea-peppermint-box", sizes=dict(full=("100", 210), trial=("30", 70)),
+        ticks=["Made for dry skin, with a fresh, cool feel", "Cold pressed and cured for three weeks", "Natural ingredients, as in every Deh product"],
+        ingredients=[("Shea butter", "A rich plant butter, chosen for dry skin."),
+                     ("Olive oil", "A mild oil at the heart of the bar."),
+                     ("Peppermint", "Gives the bar its fresh, cool feel.")],
+        suits="Made for dry skin, and for anyone who likes a fresh, cool feel in the bath.",
+        facts=[("Process", "Cold pressed, made by hand"), ("Curing", "Three weeks")]),
+    "carrot-turmeric": dict(
+        kind="soap", name="Carrot Turmeric Bergamot Soap", url="carrot-turmeric-bergamot-soap.html", code="SHP-CTB0004", process="Hot pressed", cure_days=21,
+        card="Carrot, turmeric and bergamot, for all skin types, with a pleasant fragrance.",
+        description="A handmade bar of carrot, turmeric and bergamot, for all skin types, with a pleasant fragrance.",
+        cover="carrot-turmeric-box", sizes=dict(full=("100", 250), trial=("30", 85)),
+        ticks=["Made for all skin types", "Hot pressed and cured for three weeks", "Natural ingredients, as in every Deh product"],
+        ingredients=[("Carrot", "A familiar kitchen ingredient, at the heart of this bar."),
+                     ("Turmeric", "Long used in Indian skin care."),
+                     ("Bergamot", "A citrus fruit that adds a bright, fresh note.")],
+        suits="Made for all skin types.",
+        facts=[("Process", "Hot pressed, made by hand"), ("Curing", "Three weeks")]),
+    "rose-clove": dict(
+        kind="soap", name="Rose Clove Soap", url="rose-clove-soap.html", code="SCP-RC0005", process="Cold pressed", cure_days=21,
+        card="Rose and clove, for all skin types, with a fragrance that keeps you fresh for longer.",
+        description="A handmade bar of rose and clove, for all skin types, with a fragrance that keeps you fresh for longer.",
+        cover="rose-clove-box", sizes=dict(full=("100", 250), trial=("30", 85)),
+        ticks=["Made for all skin types", "Cold pressed and cured for three weeks", "A fragrance that keeps you fresh for longer"],
+        ingredients=[("Rose", "For a soft floral fragrance."),
+                     ("Clove", "A warm spice note that rounds out the rose.")],
+        suits="Made for all skin types.",
+        facts=[("Process", "Cold pressed, made by hand"), ("Curing", "Three weeks")]),
 }
 
 # SAMPLE products: names, prices and sizes are stand ins until the real range is ready.
@@ -57,6 +89,8 @@ PICS = "assets/products/%s.svg"
 SIZE = {"100": ("Full bar 100g", "Rectangular"), "30": ("Trial bar 30g", "Oval")}
 
 def rupees(n): return f"₹{n:,}"
+FULL = lambda p: p["sizes"]["full"][1]
+TRIAL = lambda p: p["sizes"]["trial"][1]
 
 # ------------------------------------------------------------------ shared pieces
 NAV = [("Soaps", "index.html#soaps"), ("Body butters", "index.html#body-butters"), ("Why Deh", "index.html#why"), ("Reviews", "index.html#reviews")]
@@ -164,9 +198,10 @@ def soap_card(k, h="h3"):
     return f"""<article class="product">
             <a class="product-pic" href="{p["url"]}" tabindex="-1" aria-hidden="true">{pic(p["cover"])}</a>
             <{h} class="heading-5"><a href="{p["url"]}">{e(p["name"])}</a></{h}>
+            <p class="body-6 code">Product code {p["code"]}</p>
             <p class="desc">{e(p["card"])}</p>
             <div class="foot">
-              <p><span class="title-1 price">₹210</span> for 100g, or ₹70 for a 30g trial bar</p>
+              <p><span class="title-1 price">{rupees(FULL(p))}</span> for 100g, or {rupees(TRIAL(p))} for a 30g trial bar</p>
               <div class="actions">
                 <button class="btn btn-primary" type="button" data-add="{k}/100" aria-label="Add {e(p["name"])} 100g to basket">Add to basket</button>
                 <button class="btn" type="button" data-quick="{k}" aria-label="Quick view of {e(p["name"])}">Quick view</button>
@@ -188,14 +223,14 @@ def panel(title, inner, open_=False):
     return f'<details{" open" if open_ else ""}><summary class="title-2"><span>{title}</span><i class="ph ph-plus" aria-hidden="true"></i></summary><div class="in">{inner}</div></details>'
 def facts(rows): return '<dl class="facts">' + "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in rows) + "</dl>"
 
-VOICES = lambda who: f"""    <section class="section voices" id="reviews" aria-labelledby="reviews-title">
+VOICES = lambda who, k="honey-oats": f"""    <section class="section voices" id="reviews" aria-labelledby="reviews-title">
       <div class="container">
         <div>
           <h2 class="heading-3" id="reviews-title">Be among the first to tell us</h2>
           <p>Deh is new, so we have no customer reviews to show you yet, and we will not make them up. Use {who} for a few days, then tell us how it felt on your skin. With your permission, your words and photo will appear here.</p>
           <div class="actions">
             <a class="btn btn-primary" data-wa="Hello Deh, here is my review:" href="https://wa.me/918297666451">Share on WhatsApp</a>
-            <a class="btn" href="honey-oats-soap.html?size=30">Start with a ₹70 trial bar</a>
+            <a class="btn" href="{PRODUCTS[k]["url"]}?size=30">Start with a {rupees(TRIAL(PRODUCTS[k]))} trial bar</a>
           </div>
         </div>
         <img src="assets/brand/deh-round-sticker.svg" alt="" width="400" height="400" loading="lazy">
@@ -216,28 +251,28 @@ WHY = [
     (niche('<g fill="#D9B25C"><path d="M16 62h56c0 18-12 30-28 30S16 80 16 62Z"/><ellipse cx="44" cy="62" rx="28" ry="6" fill="#F7EFE2"/><ellipse cx="34" cy="45" rx="7" ry="3.5" transform="rotate(30 34 45)"/><ellipse cx="49" cy="36" rx="7" ry="3.5" transform="rotate(-40 49 36)"/><ellipse cx="56" cy="50" rx="7" ry="3.5" transform="rotate(15 56 50)"/></g>'),
      "Natural ingredients in every product", "Soaps today, body butters next. Each product page tells you what is inside and why we chose it."),
     (niche('<path fill="#F7EFE2" d="M14 62l12-8h48l-12 8z"/><path fill="#B98B5E" d="M62 62l12-8v24l-12 8z"/><path fill="#E4CD9D" d="M14 62h48v24H14z"/><path fill="#D9B25C" d="M30 62l12-8h16l-12 8v24H30z"/>'),
-     "Made by hand, never rushed", "Every bar is made by hand at House of Kalapalika. Honey &amp; Oats then rests for two weeks before it reaches you."),
+     "Made by hand, never rushed", "Every bar is made by hand at House of Kalapalika, then rests for two to three weeks before it reaches you."),
     (niche('<path fill="#B98B5E" d="M18 62v12a26 16 0 0 0 52 0V62z"/><ellipse cx="44" cy="62" rx="26" ry="16" fill="#E4CD9D"/><ellipse cx="44" cy="62" rx="21" ry="12" fill="none" stroke="#7E1A26" stroke-width="1.5"/><text x="44" y="67" text-anchor="middle" font-size="15" fill="#7E1A26">₹70</text>'),
-     "Try it before the full bar", "A 30g trial bar of either soap costs ₹70, so you can see how your skin feels first."),
+     "Try it before the full bar", "Every soap comes as a 30g trial bar from ₹70, so you can see how your skin feels first."),
     (niche('<path fill="#D9B25C" d="M18 52h52v38H18z"/><path fill="#F7EFE2" d="M18 52l6-12h40l6 12z"/><path fill="#7E1A26" d="M41 40h6v50h-6z"/>'),
      "Free delivery, with help if it breaks", "Delivery is free across India in 3 to 7 days. If your order arrives damaged, tell us within 48 hours and we will put it right."),
 ]
 HEADLINE = "Nature’s finest,<br> refined for everyday indulgence"
 page("index.html", "Deh by House of Kalapalika | Handmade natural soaps and body care",
-     "Handmade soaps with natural ingredients. Honey & Oats and Orange Cinnamon, ₹210 for 100g or ₹70 for a trial bar. Free delivery across India.", f"""    <section class="hero on-red" aria-labelledby="hero-title">
+     "Five handmade soaps with natural ingredients, from Honey & Oats to Rose Clove. From ₹210 for 100g, or ₹70 for a trial bar. Free delivery across India.", f"""    <section class="hero on-red" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 class="heading-1" id="hero-title">{HEADLINE}</h1>
           <p class="title-1">Handmade body care with natural ingredients in every product, delivered free across India.</p>
           <a class="btn btn-gold" href="#shop">Shop now</a>
         </div>
-        <div class="hero-cloth">{pic("hero", "Boxes of Honey and Oats Soap and Orange Cinnamon Soap standing in an arched niche, with two bare bars in front", False, 640, 710, 'class="hero-in" fetchpriority="high" ')}</div>
+        <div class="hero-cloth">{pic("hero", "Boxes of all five Deh soaps on two shelves in an arched niche, with bare soap bars in front", False, 640, 710, 'class="hero-in" fetchpriority="high" ')}</div>
       </div>
     </section>
     <div class="strip" aria-hidden="true"></div>
 
     <section aria-label="Categories" class="categories">
-      <a class="category" href="#soaps"><h2 class="heading-3">Soaps</h2><p>Two handmade bars, each in two sizes</p><span class="go">See the soaps</span>{pic("category-soaps", w=640, h=560)}</a>
+      <a class="category" href="#soaps"><h2 class="heading-3">Soaps</h2><p>Five handmade bars, each in two sizes</p><span class="go">See the soaps</span>{pic("category-soaps", w=640, h=560)}</a>
       <a class="category" href="#body-butters"><h2 class="heading-3" style="color:var(--red-deep)">Body butters</h2><p>Our next range, on its way</p><span class="go">See what is coming</span>{pic("category-butters", w=640, h=560)}</a>
     </section>
 
@@ -245,7 +280,7 @@ page("index.html", "Deh by House of Kalapalika | Handmade natural soaps and body
       <div class="container">
         <div class="group" id="soaps">
           <div class="group-head"><h2 class="heading-3">Soaps</h2><p>Free delivery on every order</p></div>
-          <div class="products">
+          <div class="products three">
           {NL.join(soap_card(k) for k in PRODUCTS)}
           </div>
         </div>
@@ -259,7 +294,7 @@ page("index.html", "Deh by House of Kalapalika | Handmade natural soaps and body
     </section>
 
     <section class="tagline" aria-label="Our promise"><div class="container">
-      <p class="heading-2" data-tagline>Natural ingredients in every product we make. Honey, oats, orange, cinnamon. Things you already know by name.</p>
+      <p class="heading-2" data-tagline>Natural ingredients in every product we make. Honey, oats, orange, cinnamon, peppermint, turmeric, bergamot, rose. Things you already know by name.</p>
     </div></section>
 
     <section class="section" id="why" aria-labelledby="why-title">
@@ -271,23 +306,42 @@ page("index.html", "Deh by House of Kalapalika | Handmade natural soaps and body
 
 {VOICES("a bar")}
 
-{FINAL("Your daily bath deserves better", "Two handmade soaps, with natural ingredients and free delivery across India.", "#shop", "Shop now")}""",
+{FINAL("Your daily bath deserves better", "Five handmade soaps, with natural ingredients and free delivery across India.", "#shop", "Shop now")}""",
      head=ld({"@context": "https://schema.org", "@type": "Organization", "name": "Deh, House of Kalapalika", "email": "houseofkalapalika@gmail.com",
               "telephone": "+918297666451", "sameAs": ["https://www.instagram.com/vayananjali/"]}))
 
 # ------------------------------------------------------------------ soap pages
+CURE = """        <div class="story-card side-left" data-at="9" data-until="9.9"><h3 class="title-1">Cured for three weeks</h3><p>{proc}, then rested before it ships to you.</p><p class="body-6"><span data-cure-day="21">Day 0</span> of 21</p><div class="cure-meter" aria-hidden="true"><span data-cure-bar></span></div></div>"""
 FILM_CARDS = {"honey-oats": """        <div class="story-card side-intro" data-at="0" data-until="0.6"><h2 class="heading-3" id="story-title">What goes into your bar</h2><p>Ingredients you can name, mixed by hand and cured for two weeks. Watch a Honey &amp; Oats bar come together.</p></div>
         <div class="story-card side-left" data-at="2" data-until="3"><h3 class="title-1">Cold pressed olive oil</h3><p>The base of every bar, chosen for a mild lather on dry skin.</p></div>
         <div class="story-card side-right" data-at="4" data-until="4.6"><h3 class="title-1">Raw honey</h3><p>Stirred into the oil for a soft, creamy feel on your skin.</p></div>
         <div class="story-card side-left" data-at="5" data-until="5.6"><h3 class="title-1">Whole rolled oats</h3><p>Gentle texture you can see in every bar.</p></div>
         <div class="story-card side-right" data-at="7" data-until="7.7"><h3 class="title-1">Beeswax</h3><p>Helps each bar stay firm, so it lasts longer in your soap dish.</p></div>
-        <div class="story-card side-left" data-at="9" data-until="9.9"><h3 class="title-1">Cured for two weeks</h3><p>Made by cold process, then rested before it ships to you.</p><p class="body-6"><span data-cure-day>Day 0</span> of 14</p><div class="cure-meter" aria-hidden="true"><span data-cure-bar></span></div></div>""",
-    "orange-cinnamon": """        <div class="story-card side-intro" data-at="0" data-until="0.6"><h2 class="heading-3" id="story-title">What goes into your bar</h2><p>Ingredients you can name, mixed by hand. Watch an Orange Cinnamon bar come together.</p></div>
+        <div class="story-card side-left" data-at="9" data-until="9.9"><h3 class="title-1">Cured for two weeks</h3><p>Cold pressed, then rested before it ships to you.</p><p class="body-6"><span data-cure-day="14">Day 0</span> of 14</p><div class="cure-meter" aria-hidden="true"><span data-cure-bar></span></div></div>""",
+    "orange-cinnamon": """        <div class="story-card side-intro" data-at="0" data-until="0.6"><h2 class="heading-3" id="story-title">What goes into your bar</h2><p>Ingredients you can name, mixed by hand and cured for three weeks. Watch an Orange Cinnamon bar come together.</p></div>
         <div class="story-card side-left" data-at="2" data-until="3"><h3 class="title-1">Mango butter</h3><p>A rich plant butter, chosen for a creamy feel.</p></div>
         <div class="story-card side-right" data-at="4" data-until="4.6"><h3 class="title-1">Orange peel</h3><p>The bright, fresh side of the bar.</p></div>
         <div class="story-card side-left" data-at="5" data-until="5.6"><h3 class="title-1">Cinnamon</h3><p>A warm spice that balances the orange.</p></div>
         <div class="story-card side-right" data-at="7" data-until="7.7"><h3 class="title-1">Mixed by hand</h3><p>Every bar is made by hand at House of Kalapalika.</p></div>
-        <div class="story-card side-left" data-at="9" data-until="9.9"><h3 class="title-1">Poured into two sizes</h3><p>A 100g full bar, and a 30g trial bar to try first.</p></div>"""}
+""" + CURE.format(proc="Cold pressed"),
+    "shea-peppermint": """        <div class="story-card side-intro" data-at="0" data-until="0.6"><h2 class="heading-3" id="story-title">What goes into your bar</h2><p>Ingredients you can name, mixed by hand and cured for three weeks. Watch a Shea Butter Olive Oil Peppermint bar come together.</p></div>
+        <div class="story-card side-left" data-at="2" data-until="3"><h3 class="title-1">Olive oil</h3><p>A mild oil at the heart of the bar.</p></div>
+        <div class="story-card side-right" data-at="4" data-until="4.6"><h3 class="title-1">Shea butter</h3><p>A rich plant butter, chosen for dry skin.</p></div>
+        <div class="story-card side-left" data-at="5" data-until="5.6"><h3 class="title-1">Peppermint</h3><p>Gives the bar its fresh, cool feel.</p></div>
+        <div class="story-card side-right" data-at="7" data-until="7.7"><h3 class="title-1">Mixed by hand</h3><p>Every bar is made by hand at House of Kalapalika.</p></div>
+""" + CURE.format(proc="Cold pressed"),
+    "carrot-turmeric": """        <div class="story-card side-intro" data-at="0" data-until="0.6"><h2 class="heading-3" id="story-title">What goes into your bar</h2><p>Ingredients you can name, mixed by hand and cured for three weeks. Watch a Carrot Turmeric Bergamot bar come together.</p></div>
+        <div class="story-card side-left" data-at="2" data-until="3"><h3 class="title-1">Carrot</h3><p>A familiar kitchen ingredient, at the heart of this bar.</p></div>
+        <div class="story-card side-right" data-at="4" data-until="4.6"><h3 class="title-1">Turmeric</h3><p>Long used in Indian skin care.</p></div>
+        <div class="story-card side-left" data-at="5" data-until="5.6"><h3 class="title-1">Bergamot</h3><p>A citrus fruit that adds a bright, fresh note.</p></div>
+        <div class="story-card side-right" data-at="7" data-until="7.7"><h3 class="title-1">Hot pressed, by hand</h3><p>The mix is heated while it is made, and stirred by hand.</p></div>
+""" + CURE.format(proc="Hot pressed"),
+    "rose-clove": """        <div class="story-card side-intro" data-at="0" data-until="0.6"><h2 class="heading-3" id="story-title">What goes into your bar</h2><p>Ingredients you can name, mixed by hand and cured for three weeks. Watch a Rose Clove bar come together.</p></div>
+        <div class="story-card side-left" data-at="2" data-until="3"><h3 class="title-1">Rose</h3><p>For a soft floral fragrance.</p></div>
+        <div class="story-card side-right" data-at="4" data-until="4.6"><h3 class="title-1">Clove</h3><p>A warm spice note that rounds out the rose.</p></div>
+        <div class="story-card side-left" data-at="5" data-until="5.6"><h3 class="title-1">Fresh for longer</h3><p>A fragrance that keeps you fresh for longer.</p></div>
+        <div class="story-card side-right" data-at="7" data-until="7.7"><h3 class="title-1">Mixed by hand</h3><p>Every bar is made by hand at House of Kalapalika.</p></div>
+""" + CURE.format(proc="Cold pressed")}
 def film(k):
     return f"""    <section class="story" id="story"{" data-frames" if k == "honey-oats" else ""} aria-labelledby="story-title">
       <div class="story-stage">
@@ -306,10 +360,13 @@ def film(k):
     </section>
 """
 DAMAGE = 'Tell us within 48 hours with your order number and clear photos or a short video. We will arrange a replacement or refund once we have checked it. <a href="terms.html#damaged">Read the full policy</a>.'
+CURE_Q = ("Why is the soap cured for three weeks?", "Cold pressed soap needs time to rest after it is poured. Curing lets each bar firm up before it ships to you.")
 def faqs(p):
     own = {"honey-oats": [("Will it suit my sensitive skin?", "Every skin is different, so we suggest a patch test first. The 30g trial bar costs ₹70 and is an easy way to see how your skin responds before you buy the full bar."),
-                          ("Why is the soap cured for two weeks?", "Cold process soap needs time to rest after it is poured. Curing lets each bar firm up before it ships to you.")],
-           "orange-cinnamon": [("Will it suit my sensitive skin?", "Cinnamon and orange can be strong for very sensitive skin. Start with the 30g trial bar and a patch test, or choose Honey &amp; Oats, which we made for dry and sensitive skin.")]}[p]
+                          ("Why is the soap cured for two weeks?", "Cold pressed soap needs time to rest after it is poured. Curing lets each bar firm up before it ships to you.")],
+           "orange-cinnamon": [("Will it suit my sensitive skin?", "Cinnamon and orange can be strong for very sensitive skin. Start with the 30g trial bar and a patch test, or choose Honey &amp; Oats, which we made for dry and sensitive skin."), CURE_Q],
+           "shea-peppermint": [CURE_Q], "rose-clove": [CURE_Q],
+           "carrot-turmeric": [("What does hot pressed mean?", "Hot pressed soap is heated while it is made. We still let every bar rest for three weeks so it firms up before it ships to you.")]}[p]
     return own + [
         ("How much does delivery cost, and how long does it take?", "Delivery is free anywhere in India and takes 3 to 7 days. The price you see is the price you pay."),
         ("Can I return a soap?", "Soap is a consumable product, so we do not accept returns."),
@@ -318,12 +375,15 @@ def faqs(p):
         ("How do I make my soap last longer?", "Keep the bar on a draining soap dish, away from standing water, so it can dry between uses.")]
 
 def soap_page(k, title, desc):
-    p = PRODUCTS[k]; other = next(x for x in PRODUCTS if x != k)
+    p = PRODUCTS[k]; keys = list(PRODUCTS); other = keys[(keys.index(k) + 1) % len(keys)]
     shots = [(p["cover"], f'{p["name"]} box'), (f"{k}-100", f'{p["name"]}, Full bar 100g'), (f"{k}-30", f'{p["name"]}, Trial bar 30g')]
     qa = faqs(k)
     plain = lambda s: html.unescape(re.sub("<[^>]+>", "", s))
     tag = {"honey-oats": "Made by hand from honey, oats and olive oil. Gentle care for skin that reacts to almost everything.",
-           "orange-cinnamon": "Orange to wake you, cinnamon to warm you. Mango butter to keep it soft."}[k]
+           "orange-cinnamon": "Orange to wake you, cinnamon to warm you. Mango butter to keep it soft.",
+           "shea-peppermint": "Shea butter and olive oil for dry skin. Peppermint for a fresh, cool start.",
+           "carrot-turmeric": "Carrot and turmeric from the Indian kitchen, lifted by bright bergamot. A bar for every skin.",
+           "rose-clove": "Rose and clove, for a fragrance that stays with you."}[k]
     body = f"""    <div class="container">
       <nav class="crumbs body-6" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#soaps">Soaps</a></li><li aria-current="page">{e(p["name"])}</li></ol></nav>
       <section class="buy" data-product="{k}" aria-labelledby="product-title">
@@ -333,8 +393,9 @@ def soap_page(k, title, desc):
         </div>
         <div class="buy-info">
           <h1 class="heading-2" id="product-title">{e(p["name"])}</h1>
+          <p class="body-6 code">Product code {p["code"]}</p>
           <p class="title-2 lead">{e(p["description"])}</p>
-          <p><span class="heading-5 price" data-price>₹210</span> with free delivery</p>
+          <p><span class="heading-5 price" data-price>{rupees(FULL(p))}</span> with free delivery</p>
           {sizes(p, "buy-size")}
           <div class="actions"><button class="btn btn-primary" type="button" data-add-chosen>Add to basket</button><button class="btn" type="button" data-buy-chosen>Buy now</button></div>
           <ul class="ticks">{"".join(f"<li>{e(t)}</li>" for t in p["ticks"])}</ul>
@@ -342,7 +403,7 @@ def soap_page(k, title, desc):
             {panel("Ingredients, and why we chose them", facts(p["ingredients"]), True)}
             {panel("How to use", "".join(f"<p>{x}</p>" for x in SOAP_USE))}
             {panel("Who it suits", f'<p>{e(p["suits"])}</p><p>{PATCH}</p>')}
-            {panel("Product details", facts([("Full bar", "100g, rectangular, ₹210"), ("Trial bar", "30g, oval, ₹70")] + p["facts"] + [("Made in", "India"), ("Made by", "House of Kalapalika")]))}
+            {panel("Product details", facts([("Product code", p["code"]), ("Full bar", "100g, rectangular, " + rupees(FULL(p))), ("Trial bar", "30g, oval, " + rupees(TRIAL(p)))] + p["facts"] + [("Made in", "India"), ("Made by", "House of Kalapalika")]))}
             {panel("Delivery and damaged orders", f"<p>Free delivery anywhere in India, in 3 to 7 days.</p><p>{DAMAGE}</p>")}
           </div>
         </div>
@@ -363,7 +424,7 @@ def soap_page(k, title, desc):
       </div>
     </section>
 
-{VOICES("your bar")}
+{VOICES("your bar", k)}
 
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container faq">
@@ -375,18 +436,21 @@ def soap_page(k, title, desc):
     <section class="section" style="padding-top:0" aria-labelledby="more-title">
       <div class="container">
         <div class="group-head"><h2 class="heading-3" id="more-title">More from Deh</h2></div>
-        <div class="products">{soap_card(other)}{butter_card("butter-honey" if k == "honey-oats" else "butter-cinnamon")}</div>
+        <div class="products">{soap_card(other)}{butter_card({"honey-oats": "butter-honey", "orange-cinnamon": "butter-cinnamon"}.get(k, "butter-mango"))}</div>
       </div>
     </section>
 
-{FINAL("Try one bar. Let your skin decide.", "Start with the 30g trial bar for ₹70. Delivery across India is free.", "#main", "Choose your size")}"""
+{FINAL("Try one bar. Let your skin decide.", "Start with the 30g trial bar for " + rupees(TRIAL(p)) + ". Delivery across India is free.", "#main", "Choose your size")}"""
     head = ld({"@context": "https://schema.org", "@type": "Product", "name": p["name"], "description": p["description"], "brand": {"@type": "Brand", "name": "Deh"},
                "offers": [{"@type": "Offer", "name": SIZE[s][0], "price": str(c), "priceCurrency": "INR", "availability": "https://schema.org/InStock"} for s, c in p["sizes"].values()]})
     head += ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in qa]})
     page(p["url"], title, desc, body, head, "Soaps")
 
-soap_page("honey-oats", "Honey & Oats Soap for dry, sensitive skin | Deh", "Handmade soap with raw honey, rolled oats, cold pressed olive oil and beeswax, cured for two weeks. ₹210 for 100g, ₹70 for a trial bar. Free delivery in India.")
-soap_page("orange-cinnamon", "Orange Cinnamon Soap with mango butter | Deh", "Handmade soap with orange, cinnamon and mango butter. ₹210 for 100g, ₹70 for a trial bar. Free delivery across India.")
+soap_page("honey-oats", "Honey & Oats Soap for dry, sensitive skin | Deh", "Handmade cold pressed soap with raw honey, rolled oats, olive oil and beeswax, cured for two weeks. ₹210 for 100g, ₹70 for a trial bar. Free delivery in India.")
+soap_page("orange-cinnamon", "Orange Cinnamon Soap with mango butter | Deh", "Handmade soap with orange, cinnamon and mango butter, cured for three weeks. ₹210 for 100g, ₹70 for a trial bar. Free delivery across India.")
+soap_page("shea-peppermint", "Shea Butter Olive Oil Peppermint Soap for dry skin | Deh", "Handmade cold pressed soap with shea butter, olive oil and peppermint, cured for three weeks. ₹210 for 100g, ₹70 for a trial bar. Free delivery in India.")
+soap_page("carrot-turmeric", "Carrot Turmeric Bergamot Soap for all skin types | Deh", "Handmade hot pressed soap with carrot, turmeric and bergamot, cured for three weeks. ₹250 for 100g, ₹85 for a trial bar. Free delivery across India.")
+soap_page("rose-clove", "Rose Clove Soap for long lasting freshness | Deh", "Handmade cold pressed soap with rose and clove, cured for three weeks. ₹250 for 100g, ₹85 for a trial bar. Free delivery across India.")
 
 # ------------------------------------------------------------------ body butter pages (samples)
 for k, p in BUTTERS.items():
@@ -407,7 +471,7 @@ for k, p in BUTTERS.items():
     <section class="section" style="padding-top:0" aria-labelledby="more-title">
       <div class="container">
         <div class="group-head"><h2 class="heading-3" id="more-title">Ready to order today</h2></div>
-        <div class="products">{"".join(soap_card(x) for x in PRODUCTS)}</div>
+        <div class="products three">{"".join(soap_card(x) for x in PRODUCTS)}</div>
       </div>
     </section>""", current="Body butters", index=False)
 
@@ -415,7 +479,7 @@ for k, p in BUTTERS.items():
 ul = lambda *x: "<ul>" + "".join(f"<li>{i}</li>" for i in x) + "</ul>"
 page("terms.html", "Terms, delivery and damaged orders | Deh", "Prices, free delivery, returns and our policy for damaged or defective products.", f"""    <div class="container prose">
       <h1 class="heading-2">Terms and conditions</h1>
-      <h2>Prices</h2><p>All prices are in Indian rupees and include delivery. Honey &amp; Oats Soap and Orange Cinnamon Soap cost ₹210 for the 100g full bar and ₹70 for the 30g trial bar.</p>
+      <h2>Prices</h2><p>All prices are in Indian rupees and include delivery. Honey &amp; Oats, Orange Cinnamon and Shea Butter Olive Oil Peppermint cost ₹210 for the 100g full bar and ₹70 for the 30g trial bar. Carrot Turmeric Bergamot and Rose Clove cost ₹250 for the 100g full bar and ₹85 for the 30g trial bar.</p>
       <h2 id="delivery">Delivery</h2><p>Delivery is free anywhere in India. Orders usually arrive in 3 to 7 days.</p>
       <h2>Returns</h2><p>Soap is a consumable product, so we do not accept returns. Damaged, defective and incorrect products are covered below.</p>
       <h2 id="damaged">Damaged or defective products</h2><p>We take great care in preparing, packaging and delivering our products. However, if your order arrives damaged or defective, we are happy to assist.</p>
@@ -441,7 +505,7 @@ page("404.html", "Page not found | Deh", "This page could not be found.", f"""  
     </div>""", index=False)
 
 # ------------------------------------------------------------------ data for the basket and quick view
-shop = {k: dict(name=p["name"], url=p["url"], description=p["description"],
+shop = {k: dict(name=p["name"], code=p["code"], url=p["url"], description=p["description"],
                 sizes={s: dict(label=SIZE[s][0], shape=SIZE[s][1], price=c, image=PICS % f"{k}-{s}") for s, c in sorted(p["sizes"].values(), key=lambda x: -int(x[0]))})
         for k, p in PRODUCTS.items()}
 open(f"{ROOT}/js/products.js", "w").write("/* Built by source/build.py. Edit that file, not this one. */\nwindow.DEH_PRODUCTS = " + json.dumps(shop, indent=2, ensure_ascii=False) + ";\n")
