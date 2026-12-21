@@ -72,6 +72,7 @@ def page(file, title, desc, body, head="", current="", index=True):
   <title>{e(title)}</title>
   <meta name="description" content="{e(desc)}">{'' if index else NL + '  <meta name="robots" content="noindex">'}
   <meta name="theme-color" content="#7E1A26">
+  <meta name="color-scheme" content="only light">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Deh, House of Kalapalika">
   <meta property="og:title" content="{e(title)}">

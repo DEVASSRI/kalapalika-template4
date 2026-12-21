@@ -28,6 +28,15 @@
   --header: 128px;
 }
 
+/* Light only. Phones in dark mode must not recolour the brand: "only light" stops
+   Chrome's automatic dark theme, and a page that answers prefers-color-scheme
+   itself is skipped by Samsung Internet's dark mode. */
+:root { color-scheme: only light; }
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: only light; }
+  html, body { background: var(--cream); color: var(--ink); }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 24px); -webkit-text-size-adjust: 100%; }
 body {
