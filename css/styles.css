@@ -25,7 +25,7 @@
   --r: 4px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --container: 1200px;
-  --header: 128px;
+  --header: 92px;
 }
 
 /* Light only. Phones in dark mode must not recolour the brand: "only light" stops
@@ -124,8 +124,8 @@ ul, ol { list-style: none; }
 .logo { margin-right: auto; }
 /* The header logo carries "House of Kalapalika", so it stays large: 112px tall,
    or as wide as a phone allows beside the basket and menu buttons. */
-.logo img { height: auto; width: min(295px, calc(100vw - 168px)); }
-@media (max-width: 767px) { :root { --header: 104px; } }
+.logo img { height: auto; width: min(204px, calc(100vw - 168px)); }
+@media (max-width: 767px) { :root { --header: 76px; } .logo img { width: min(164px, calc(100vw - 168px)); } }
 .site-nav { display: none; gap: var(--s-400); }
 .site-nav a, .menu-panel a { text-decoration: none; }
 .site-nav a { padding-block: var(--s-75); border-bottom: 2px solid transparent; transition: border-color 300ms var(--ease); }

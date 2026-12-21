@@ -93,7 +93,7 @@ FULL = lambda p: p["sizes"]["full"][1]
 TRIAL = lambda p: p["sizes"]["trial"][1]
 
 # ------------------------------------------------------------------ shared pieces
-NAV = [("Soaps", "index.html#soaps"), ("Body butters", "index.html#body-butters"), ("Why Deh", "index.html#why"), ("Reviews", "index.html#reviews")]
+NAV = [("Soaps", "index.html#soaps"), ("Body butters", "index.html#body-butters"), ("Why Deh ?", "index.html#why"), ("Reviews", "index.html#reviews")]
 
 def page(file, title, desc, body, head="", current="", index=True):
     nav = lambda i="": "".join(f'<{"li" if i else "span"}{f""" style="--i:{n}" """ if i else ""}><a href="{u}"{" aria-current=true" if t == current else ""}>{t}</a></{"li" if i else "span"}>' for n, (t, u) in enumerate(NAV))
