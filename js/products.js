@@ -28,9 +28,9 @@ window.DEH_PRODUCTS = {
     "sizes": {
       "100": {
         "label": "Full bar 100g",
-        "shape": "Rectangular",
+        "shape": "Round",
         "price": 210,
-        "image": "assets/products/orange-cinnamon-100.svg?v=9b72434f"
+        "image": "assets/products/orange-cinnamon-photo.jpg?v=cf9682da"
       },
       "30": {
         "label": "Trial bar 30g",
@@ -88,9 +88,9 @@ window.DEH_PRODUCTS = {
     "sizes": {
       "100": {
         "label": "Full bar 100g",
-        "shape": "Rectangular",
+        "shape": "Flower shaped",
         "price": 250,
-        "image": "assets/products/rose-clove-100.svg?v=ebfca8bf"
+        "image": "assets/products/rose-clove-photo.jpg?v=373ae795"
       },
       "30": {
         "label": "Trial bar 30g",

@@ -42,7 +42,7 @@ PRODUCTS = {
         kind="soap", name="Orange Cinnamon Soap", url="orange-cinnamon-soap.html", code="SCP-OCA0003", process="Cold pressed", cure_days=21,
         card="Orange and cinnamon, softened with mango butter.",
         description="A handmade bar of orange, cinnamon and mango butter, for a warm and bright start to the daily bath.",
-        cover="orange-cinnamon-box", sizes=dict(full=("100", 210), trial=("30", 70)),
+        cover="orange-cinnamon-photo", photo="orange-cinnamon-photo", shape="Round", sizes=dict(full=("100", 210), trial=("30", 70)),
         ticks=["Orange, cinnamon and mango butter", "Cold pressed and cured for three weeks", "Natural ingredients, as in every Deh product"],
         ingredients=[("Orange", "The bright, fresh side of the bar."),
                      ("Cinnamon", "A warm spice that balances the orange."),
@@ -75,7 +75,7 @@ PRODUCTS = {
         kind="soap", name="Rose Clove Soap", url="rose-clove-soap.html", code="SCP-RC0005", process="Cold pressed", cure_days=21,
         card="Rose and clove, for all skin types, with a fragrance that keeps you fresh for longer.",
         description="A handmade bar of rose and clove, for all skin types, with a fragrance that keeps you fresh for longer.",
-        cover="rose-clove-box", sizes=dict(full=("100", 250), trial=("30", 85)),
+        cover="rose-clove-photo", photo="rose-clove-photo", shape="Flower shaped", sizes=dict(full=("100", 250), trial=("30", 85)),
         ticks=["Made for all skin types", "Cold pressed and cured for three weeks", "A fragrance that keeps you fresh for longer"],
         ingredients=[("Rose", "For a soft floral fragrance."),
                      ("Clove", "A warm spice note that rounds out the rose.")],
@@ -89,8 +89,13 @@ BUTTERS = {
     "butter-cinnamon": dict(name="Cinnamon Body Butter", url="cinnamon-body-butter.html", cover="butter-cinnamon", price=450, size="100g jar", card="A rich butter with warm cinnamon."),
     "butter-mango": dict(name="Mango Body Butter", url="mango-body-butter.html", cover="butter-mango", price=490, size="100g jar", card="A rich butter with mango."),
 }
-PICS = "assets/products/%s.svg"
+def PIC(name):
+    """A real photo (.jpg, made by source/soap_photos.swift) if there is one, otherwise the drawing (.svg, made by source/artwork.py)."""
+    return next(p for p in (f"assets/products/{name}.jpg", f"assets/products/{name}.svg") if os.path.exists(f"{ROOT}/{p}"))
 SIZE = {"100": ("Full bar 100g", "Rectangular"), "30": ("Trial bar 30g", "Oval")}
+# A product with real photos has photo= (one bar; add "-group" for the picture of several) and shape= for its 100g bar.
+SHAPE = lambda p, s: p["shape"] if s == "100" and "shape" in p else SIZE[s][1]
+BAR = lambda k, p, s: p["photo"] if s == "100" and "photo" in p else f"{k}-{s}"
 
 def rupees(n): return f"₹{n:,}"
 FULL = lambda p: p["sizes"]["full"][1]
@@ -98,7 +103,7 @@ TRIAL = lambda p: p["sizes"]["trial"][1]
 
 # ------------------------------------------------------------------ data for the basket and quick view
 shop = {k: dict(name=p["name"], code=p["code"], url=p["url"], description=p["description"],
-                sizes={s: dict(label=SIZE[s][0], shape=SIZE[s][1], price=c, image=V(PICS % f"{k}-{s}")) for s, c in sorted(p["sizes"].values(), key=lambda x: -int(x[0]))})
+                sizes={s: dict(label=SIZE[s][0], shape=SHAPE(p, s), price=c, image=V(PIC(BAR(k, p, s)))) for s, c in sorted(p["sizes"].values(), key=lambda x: -int(x[0]))})
         for k, p in PRODUCTS.items()}
 open(f"{ROOT}/js/products.js", "w").write("/* Built by source/build.py. Edit that file, not this one. */\nwindow.DEH_PRODUCTS = " + json.dumps(shop, indent=2, ensure_ascii=False) + ";\n")
 
@@ -197,11 +202,11 @@ def page(file, title, desc, body, head="", current="", index=True):
     open(f"{ROOT}/{file}", "w").write(out)
 
 def ld(data): return f'\n  <script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
-def pic(name, alt="", lazy=True, w=640, h=640, extra=""): return f'<img {extra}src="{V(PICS % name)}" alt="{e(alt)}" width="{w}" height="{h}"{" loading=lazy" if lazy else ""}>'
+def pic(name, alt="", lazy=True, w=640, h=640, extra=""): return f'<img {extra}src="{V(PIC(name))}" alt="{e(alt)}" width="{w}" height="{h}"{" loading=lazy" if lazy else ""}>'
 
 def sizes(p, name):
     return f"""<fieldset class="sizes"><legend>Size</legend>{"".join(
-        f'<label><input type="radio" name="{name}" value="{s}" data-size{" checked" if s == "100" else ""}><span>{SIZE[s][0]}</span><span class="body-6">{SIZE[s][1]}, {rupees(c)}</span></label>' for s, c in p["sizes"].values())}</fieldset>"""
+        f'<label><input type="radio" name="{name}" value="{s}" data-size{" checked" if s == "100" else ""}><span>{SIZE[s][0]}</span><span class="body-6">{SHAPE(p, s)}, {rupees(c)}</span></label>' for s, c in p["sizes"].values())}</fieldset>"""
 
 def soap_card(k, h="h3"):
     p = PRODUCTS[k]
@@ -386,7 +391,9 @@ def faqs(p):
 
 def soap_page(k, title, desc):
     p = PRODUCTS[k]; keys = list(PRODUCTS); other = keys[(keys.index(k) + 1) % len(keys)]
-    shots = [(p["cover"], f'{p["name"]} box'), (f"{k}-100", f'{p["name"]}, Full bar 100g'), (f"{k}-30", f'{p["name"]}, Trial bar 30g')]
+    box, trial = (f"{k}-box", f'{p["name"]} box'), (f"{k}-30", f'{p["name"]}, Trial bar 30g')
+    full = (BAR(k, p, "100"), f'{p["name"]}, Full bar 100g')
+    shots = [full, (p["photo"] + "-group", f'{p["name"]}, several bars together'), box, trial] if "photo" in p else [box, full, trial]
     qa = faqs(k)
     plain = lambda s: html.unescape(re.sub("<[^>]+>", "", s))
     tag = {"honey-oats": "Made by hand from honey, oats and olive oil. Gentle care for skin that reacts to almost everything.",
@@ -399,7 +406,7 @@ def soap_page(k, title, desc):
       <section class="buy" data-product="{k}" aria-labelledby="product-title">
         <div class="gallery">
           {pic(shots[0][0], shots[0][1], False, extra='data-main-pic ')}
-          <div class="thumbs" role="group" aria-label="Pictures">{"".join(f'<button type="button" data-pic="{V(PICS % s)}" data-alt="{e(a)}" aria-label="Show {e(a)}" aria-pressed="{"true" if i == 0 else "false"}">{pic(s, "", False)}</button>' for i, (s, a) in enumerate(shots))}</div>
+          <div class="thumbs" role="group" aria-label="Pictures">{"".join(f'<button type="button" data-pic="{V(PIC(s))}" data-alt="{e(a)}" aria-label="Show {e(a)}" aria-pressed="{"true" if i == 0 else "false"}">{pic(s, "", False)}</button>' for i, (s, a) in enumerate(shots))}</div>
         </div>
         <div class="buy-info">
           <h1 class="heading-2" id="product-title">{e(p["name"])}</h1>
@@ -413,7 +420,7 @@ def soap_page(k, title, desc):
             {panel("Ingredients, and why we chose them", facts(p["ingredients"]), True)}
             {panel("How to use", "".join(f"<p>{x}</p>" for x in SOAP_USE))}
             {panel("Who it suits", f'<p>{e(p["suits"])}</p><p>{PATCH}</p>')}
-            {panel("Product details", facts([("Product code", p["code"]), ("Full bar", "100g, rectangular, " + rupees(FULL(p))), ("Trial bar", "30g, oval, " + rupees(TRIAL(p)))] + p["facts"] + [("Made in", "India"), ("Made by", "House of Kalapalika")]))}
+            {panel("Product details", facts([("Product code", p["code"]), ("Full bar", f"100g, {SHAPE(p, '100').lower()}, " + rupees(FULL(p))), ("Trial bar", "30g, oval, " + rupees(TRIAL(p)))] + p["facts"] + [("Made in", "India"), ("Made by", "House of Kalapalika")]))}
             {panel("Delivery and damaged orders", f"<p>Free delivery anywhere in India, in 3 to 7 days.</p><p>{DAMAGE}</p>")}
           </div>
         </div>

@@ -254,7 +254,7 @@ ul, ol { list-style: none; }
 .gallery { display: grid; gap: var(--s-100); min-width: 0; align-self: start; }
 .gallery > img { width: 100%; background: var(--sand); }
 .thumbs { display: flex; gap: var(--s-100); }
-.thumbs button { width: 88px; padding: 0; border: 2px solid transparent; background: none; cursor: pointer; transition: border-color 300ms var(--ease); }
+.thumbs button { flex: 0 1 88px; min-width: 0; padding: 0; border: 2px solid transparent; background: none; cursor: pointer; transition: border-color 300ms var(--ease); }
 .thumbs button:hover { border-color: var(--line); }
 .thumbs button[aria-pressed="true"] { border-color: var(--red); }
 .buy-info > * + * { margin-top: var(--s-300); }
