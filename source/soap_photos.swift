@@ -165,7 +165,7 @@ func scene(_ name: String, _ soap: CGImage, wall: Int, niche: Int, cx: Double = 
     c.saveGState(); c.setShadow(offset: CGSize(width: 0, height: -9), blur: 14, color: rgb(0x3A2320, 0.55)); put(); c.restoreGState()
     put()
     let out = NSBitmapImageRep(cgImage: c.makeImage()!).representation(using: .jpeg, properties: [.compressionFactor: 0.84])!
-    try! out.write(to: URL(fileURLWithPath: "\(ROOT)/assets/products/\(name).jpg")); print(name, out.count/1024, "KB")
+    try! out.write(to: URL(fileURLWithPath: "\(DEBUG ?? "\(ROOT)/assets/products")/\(name).jpg")); print(name, out.count/1024, "KB")
 }
 func make(_ name: String, _ photo: Img, _ shapes: [[P]], _ crumbs: [Spot], _ g: Grade, sigma: Double, fill: [[P]] = [], wall: Int, niche: Int, cx: Double = 320, base: Double, w: Double, inset: Double = 2, pools: [(Double, Double, Double)]) {
     var m = photo; let a = mask(shapes.map { snap($0, m, inset: inset) } + fill, m)
@@ -205,6 +205,7 @@ let cool = Grade(even: 0.50, colour: 0.75, neutral: [0.99, 1.0, 1.03], lift: 1.2
 // ---------------------------------------------------------------- the four pictures, made side by side
 let jobs: [() -> Void] = [
     { make("orange-cinnamon-photo", oca, [slice], ocaCrumbs, warm, sigma: 110, wall: clay, niche: clayNiche, base: 560, w: 330, pools: [(0.47, 0.985, 0.46)]) },
+    { make("orange-cinnamon-back", oca, [slice2], ocaCrumbs, warm, sigma: 110, wall: clay, niche: clayNiche, base: 560, w: 330, pools: []) },
     { make("orange-cinnamon-photo-group", oca, [slice, slice2], ocaCrumbs, warm, sigma: 150, fill: [spline(back), between], wall: clay, niche: clayNiche, base: 560, w: 420, pools: [(0.24, 0.985, 0.27), (0.78, 0.985, 0.27)]) },
     { make("rose-clove-photo", rc, [flower], rcCrumbs, cool, sigma: 90, wall: sand, niche: sandNiche, base: 556, w: 350, inset: 7.5, pools: [(0.30, 0.90, 0.34), (0.58, 0.965, 0.36), (0.84, 0.76, 0.24)]) },
     { make("rose-clove-photo-group", rc, [flower, flower2, leaning, behind], rcCrumbs, cool, sigma: 110, fill: [seam, seam2], wall: sand, niche: sandNiche, base: 556, w: 440, inset: 7.5, pools: [(0.14, 0.92, 0.17), (0.28, 0.97, 0.20), (0.44, 0.82, 0.13), (0.63, 0.85, 0.18), (0.80, 0.90, 0.19), (0.92, 0.79, 0.12)]) },

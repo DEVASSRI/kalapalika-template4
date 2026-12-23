@@ -35,7 +35,7 @@ static float3 tint(thread const Mat& m, float3 p, float2 uv, texture2d_array<flo
     switch (m.pattern) {
         case 1: { float t = smoothstep(.42,.72, fbm(q*1.3+3)); c = mix(c, c*float3(.62,.50,.38), t*.75); rough += .16*t + .10*fbm(q*4); return c; }
         case 2: { float z = 0; float v = abs(uv.y) ; // zari border woven along both long edges
-                  float b0 = m.glow > 0 ? 0 : 1; if (b0 > 0 && v > .0 && uv.y > float(m.layer)/100. ) { float yy = uv.y - float(m.layer)/100.; if (yy < 3.2) { float4 t = tex.sample(S, float2(uv.x/34.6, yy/3.2), 2u, bias(0.)); z = smoothstep(.45,.62,t.g); if (yy < .25 || yy > 2.95) z = 1; } }
+                  float b0 = m.glow > 0 ? 0 : 1; if (b0 > 0 && v > .0 && uv.y > float(m.layer)/100. ) { float yy = uv.y - float(m.layer)/100.; if (yy < 3.2) { float4 t = tex.sample(S, float2(uv.x/34.6, yy/3.2), 2u, bias(0.)); z = smoothstep(.12,.30,t.g); if (yy < .25 || yy > 2.95) z = 1; } }
                   float butta = 0; if (z < .5) { float2 g = float2(uv.x, uv.y)/5.2; float row = floor(g.y); g.x += .5*fmod(abs(row),2.); float2 f = abs(fract(g)-.5); float2 s = floor(f*46)/46; butta = step(s.x*1.25+s.y, .085) * (1-step(s.x*1.25+s.y, .028)); if (uv.y > float(m.layer)/100.) butta = 0; }
                   float g = max(z, butta); c *= .82+.36*fbm(p*2.2); c = mix(c, float3(.83,.58,.24)*(.8+.4*noise(p*30)), g); metal = g*.85; rough = mix(rough, .36, g); return c; }
         case 3: { float v = saturate(uv.y); c = mix(c*float3(1.25,1.9,1.5)+float3(.10,.07,.03), c, smoothstep(.0,.42,v)); c *= .80 + .4*fbm(q*2); c = mix(c, c*float3(.55,.4,.45), smoothstep(.75,1.,abs(uv.x))*.5*fbm(q*5)); return c; }
