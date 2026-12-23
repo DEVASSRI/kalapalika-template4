@@ -368,6 +368,7 @@
           <fieldset class="sizes"><legend>Size</legend>${sizes.map(([s, i]) => `
             <label><input type="radio" name="quick-size" value="${s}" data-size${s === first ? " checked" : ""}><span>${i.label}</span><span class="body-6">${i.shape}, ${rupees(i.price)}</span></label>`).join("")}
           </fieldset>
+          ${p.note ? `<p class="body-6">${esc(p.note)}</p>` : ""}
           <div class="actions">
             <button class="btn btn-primary" type="button" data-add-chosen>Add to basket</button>
             <button class="btn" type="button" data-buy-chosen>Buy now</button>

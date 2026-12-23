@@ -30,7 +30,7 @@ PRODUCTS = {
         kind="soap", name="Honey & Oats Soap", url="honey-oats-soap.html", code="SCP-BHO0002", process="Cold pressed", cure_days=14,
         card="Raw honey and whole rolled oats, for dry and sensitive skin.",
         description="A handmade bar of raw honey, whole rolled oats, cold pressed olive oil and beeswax, made for dry and sensitive skin.",
-        cover="honey-oats-box", sizes=dict(full=("100", 210), trial=("30", 70)),
+        cover="honey-oats-scene", sizes=dict(full=("100", 210), trial=("30", 70)),
         ticks=["Made for dry and sensitive skin", "Cold pressed and cured for two weeks", "Natural ingredients, as in every Deh product"],
         ingredients=[("Cold pressed olive oil", "The base of the bar, chosen for a mild lather on dry skin."),
                      ("Raw honey", "Stirred into the oil for a soft, creamy feel."),
@@ -42,7 +42,7 @@ PRODUCTS = {
         kind="soap", name="Orange Cinnamon Soap", url="orange-cinnamon-soap.html", code="SCP-OCA0003", process="Cold pressed", cure_days=21,
         card="Orange and cinnamon, softened with mango butter.",
         description="A handmade bar of orange, cinnamon and mango butter, for a warm and bright start to the daily bath.",
-        cover="orange-cinnamon-photo", photo="orange-cinnamon-photo", shape="Round", sizes=dict(full=("100", 210), trial=("30", 70)),
+        cover="orange-cinnamon-scene", photo="orange-cinnamon-scene", shape="Round", sizes=dict(full=("100", 210), trial=("30", 70)),
         ticks=["Orange, cinnamon and mango butter", "Cold pressed and cured for three weeks", "Natural ingredients, as in every Deh product"],
         ingredients=[("Orange", "The bright, fresh side of the bar."),
                      ("Cinnamon", "A warm spice that balances the orange."),
@@ -53,7 +53,7 @@ PRODUCTS = {
         kind="soap", name="Shea Butter Olive Oil Peppermint Soap", url="shea-butter-olive-oil-peppermint-soap.html", code="SCP-SOP0001", process="Cold pressed", cure_days=21,
         card="Shea butter and olive oil with peppermint, for dry skin and a fresh, cool feel.",
         description="A handmade bar of shea butter, olive oil and peppermint, made for dry skin, with a fresh, cool feel.",
-        cover="shea-peppermint-box", sizes=dict(full=("100", 210), trial=("30", 70)),
+        cover="shea-peppermint-scene", sizes=dict(full=("100", 210), trial=("30", 70)),
         ticks=["Made for dry skin, with a fresh, cool feel", "Cold pressed and cured for three weeks", "Natural ingredients, as in every Deh product"],
         ingredients=[("Shea butter", "A rich plant butter, chosen for dry skin."),
                      ("Olive oil", "A mild oil at the heart of the bar."),
@@ -64,7 +64,7 @@ PRODUCTS = {
         kind="soap", name="Carrot Turmeric Bergamot Soap", url="carrot-turmeric-bergamot-soap.html", code="SHP-CTB0004", process="Hot pressed", cure_days=21,
         card="Carrot, turmeric and bergamot, for all skin types, with a pleasant fragrance.",
         description="A handmade bar of carrot, turmeric and bergamot, for all skin types, with a pleasant fragrance.",
-        cover="carrot-turmeric-box", sizes=dict(full=("100", 250), trial=("30", 85)),
+        cover="carrot-turmeric-scene", sizes=dict(full=("100", 250), trial=("30", 85)),
         ticks=["Made for all skin types", "Hot pressed and cured for three weeks", "Natural ingredients, as in every Deh product"],
         ingredients=[("Carrot", "A familiar kitchen ingredient, at the heart of this bar."),
                      ("Turmeric", "Long used in Indian skin care."),
@@ -75,7 +75,7 @@ PRODUCTS = {
         kind="soap", name="Rose Clove Soap", url="rose-clove-soap.html", code="SCP-RC0005", process="Cold pressed", cure_days=21,
         card="Rose and clove, for all skin types, with a fragrance that keeps you fresh for longer.",
         description="A handmade bar of rose and clove, for all skin types, with a fragrance that keeps you fresh for longer.",
-        cover="rose-clove-photo", photo="rose-clove-photo", shape="Flower shaped", sizes=dict(full=("100", 250), trial=("30", 85)),
+        cover="rose-clove-scene", photo="rose-clove-scene", shape="Flower shaped", sizes=dict(full=("100", 250), trial=("30", 85)),
         ticks=["Made for all skin types", "Cold pressed and cured for three weeks", "A fragrance that keeps you fresh for longer"],
         ingredients=[("Rose", "For a soft floral fragrance."),
                      ("Clove", "A warm spice note that rounds out the rose.")],
@@ -90,19 +90,21 @@ BUTTERS = {
     "butter-mango": dict(name="Mango Body Butter", url="mango-body-butter.html", cover="butter-mango", price=490, size="100g jar", card="A rich butter with mango."),
 }
 def PIC(name):
-    """A real photo (.jpg, made by source/soap_photos.swift) if there is one, otherwise the drawing (.svg, made by source/artwork.py)."""
+    """A real photo (.jpg, made by source/soap_photos.swift and source/scenes) if there is one, otherwise the drawing (.svg, made by source/artwork.py)."""
     return next(p for p in (f"assets/products/{name}.jpg", f"assets/products/{name}.svg") if os.path.exists(f"{ROOT}/{p}"))
 SIZE = {"100": ("Full bar 100g", "Rectangular"), "30": ("Trial bar 30g", "Oval")}
-# A product with real photos has photo= (one bar; add "-group" for the picture of several) and shape= for its 100g bar.
+# A product with real photos has photo= (one bar; "-group" shows several, "-box" the box) and shape= for its 100g bar.
 SHAPE = lambda p, s: p["shape"] if s == "100" and "shape" in p else SIZE[s][1]
-BAR = lambda k, p, s: p["photo"] if s == "100" and "photo" in p else f"{k}-{s}"
+# Real photos replace every drawing of that soap, so both sizes use them, with a line saying which bar is pictured.
+BAR = lambda k, p, s: p["photo"] if "photo" in p else f"{k}-{s}"
+NOTE = lambda p: f'Pictured: the 100g bar. The 30g trial bar is {SIZE["30"][1].lower()}.' if "photo" in p else ""
 
 def rupees(n): return f"₹{n:,}"
 FULL = lambda p: p["sizes"]["full"][1]
 TRIAL = lambda p: p["sizes"]["trial"][1]
 
 # ------------------------------------------------------------------ data for the basket and quick view
-shop = {k: dict(name=p["name"], code=p["code"], url=p["url"], description=p["description"],
+shop = {k: dict(name=p["name"], code=p["code"], url=p["url"], description=p["description"], note=NOTE(p),
                 sizes={s: dict(label=SIZE[s][0], shape=SHAPE(p, s), price=c, image=V(PIC(BAR(k, p, s)))) for s, c in sorted(p["sizes"].values(), key=lambda x: -int(x[0]))})
         for k, p in PRODUCTS.items()}
 open(f"{ROOT}/js/products.js", "w").write("/* Built by source/build.py. Edit that file, not this one. */\nwindow.DEH_PRODUCTS = " + json.dumps(shop, indent=2, ensure_ascii=False) + ";\n")
@@ -281,13 +283,13 @@ page("index.html", "Deh by House of Kalapalika | Handmade natural soaps and body
           <p class="title-1">Handmade body care with natural ingredients in every product, delivered free across India.</p>
           <a class="btn btn-gold" href="#shop">Shop now</a>
         </div>
-        <div class="hero-cloth">{pic("hero", "Boxes of all five Deh soaps on two shelves in an arched niche, with bare soap bars in front", False, 640, 710, 'class="hero-in" fetchpriority="high" ')}</div>
+        <div class="hero-cloth"><span class="arch-frame hero-in">{pic("hero-scene", "A Rose Clove soap on green silk with three Deh boxes, a cut orange, a rose, cinnamon and cloves", False, 1120, 1120, 'class="arched" fetchpriority="high" ')}</span></div>
       </div>
     </section>
     <div class="strip" aria-hidden="true"></div>
 
     <section aria-label="Categories" class="categories">
-      <a class="category" href="#soaps"><h2 class="heading-3">Soaps</h2><p>Five handmade bars, each in two sizes</p><span class="go">See the soaps</span>{pic("category-soaps", w=640, h=560)}</a>
+      <a class="category" href="#soaps"><h2 class="heading-3">Soaps</h2><p>Five handmade bars, each in two sizes</p><span class="go">See the soaps</span>{pic("orange-cinnamon-scene", w=1120, h=1120, extra='class="arched" ')}</a>
       <a class="category" href="#body-butters"><h2 class="heading-3" style="color:var(--red-deep)">Body butters</h2><p>Our next range, on its way</p><span class="go">See what is coming</span>{pic("category-butters", w=640, h=560)}</a>
     </section>
 
@@ -389,11 +391,15 @@ def faqs(p):
         ("How do I pay?", "For now, orders are placed on WhatsApp, and we confirm payment with you there. Online payment is being set up."),
         ("How do I make my soap last longer?", "Keep the bar on a draining soap dish, away from standing water, so it can dry between uses.")]
 
+# What the ingredients picture of a soap without real photos shows.
+SHOWN = {"honey-oats": "honey, rolled oats and honeycomb on green silk", "shea-peppermint": "shea butter, shea nuts, olive oil, olives and peppermint on ivory silk",
+         "carrot-turmeric": "carrots, turmeric and bergamot on green silk"}
 def soap_page(k, title, desc):
     p = PRODUCTS[k]; keys = list(PRODUCTS); other = keys[(keys.index(k) + 1) % len(keys)]
-    box, trial = (f"{k}-box", f'{p["name"]} box'), (f"{k}-30", f'{p["name"]}, Trial bar 30g')
+    box, trial = ((p["photo"] if "photo" in p else k) + "-box", f'{p["name"]} box'), (f"{k}-30", f'{p["name"]}, Trial bar 30g')
     full = (BAR(k, p, "100"), f'{p["name"]}, Full bar 100g')
-    shots = [full, (p["photo"] + "-group", f'{p["name"]}, several bars together'), box, trial] if "photo" in p else [box, full, trial]
+    shots = [full, (p["photo"] + "-group", f'{p["name"]}, several bars together'), box] if "photo" in p else [
+        (p["cover"], f'{p["name"]} box with its ingredients'), (p["cover"] + "-ingredients", f'What goes into {p["name"]}: {SHOWN[k]}'), full, trial]
     qa = faqs(k)
     plain = lambda s: html.unescape(re.sub("<[^>]+>", "", s))
     tag = {"honey-oats": "Made by hand from honey, oats and olive oil. Gentle care for skin that reacts to almost everything.",
@@ -407,6 +413,7 @@ def soap_page(k, title, desc):
         <div class="gallery">
           {pic(shots[0][0], shots[0][1], False, extra='data-main-pic ')}
           <div class="thumbs" role="group" aria-label="Pictures">{"".join(f'<button type="button" data-pic="{V(PIC(s))}" data-alt="{e(a)}" aria-label="Show {e(a)}" aria-pressed="{"true" if i == 0 else "false"}">{pic(s, "", False)}</button>' for i, (s, a) in enumerate(shots))}</div>
+          {f"""<p class="body-6 pictured">{NOTE(p)}</p>""" if NOTE(p) else ""}
         </div>
         <div class="buy-info">
           <h1 class="heading-2" id="product-title">{e(p["name"])}</h1>

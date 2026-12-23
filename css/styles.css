@@ -147,7 +147,7 @@ ul, ol { list-style: none; }
 .hero-cloth::before, .hero-cloth::after { content: ""; position: absolute; top: 0; bottom: 0; }
 .hero-cloth::before { inset-inline: calc(50% - 50vw); background: url("../assets/brand/deh-pattern-tile.svg") calc(50% + 18.5px) 0 / 74px 88px; }
 .hero-cloth::after { left: 50%; width: 333px; transform: translateX(-50%); background: var(--red); }
-.hero-cloth img { position: relative; z-index: 1; width: 280px; }
+.hero-cloth .arch-frame { position: relative; z-index: 1; width: 280px; }
 .hero-in { animation: rise 900ms var(--ease); }
 @keyframes rise { from { transform: translateY(48px); } }
 @keyframes arrive { from { opacity: 0; transform: translateY(32px); } }
@@ -157,13 +157,13 @@ ul, ol { list-style: none; }
   .hero-cloth { margin: 0; min-height: clamp(520px, calc(100svh - var(--header) - 94px), 680px); }
   .hero-cloth::before { left: calc(50% - 240.5px); right: -50vw; background-position: 0 0; }
   .hero-cloth::after { width: 407px; }
-  .hero-cloth img { width: 350px; }
+  .hero-cloth .arch-frame { width: 350px; }
 }
 @media (min-width: 1360px) {
   .hero-cloth { margin-inline: 74px -74px; }
   .hero-cloth::before { left: calc(50% - 351.5px); }
   .hero-cloth::after { width: 555px; }
-  .hero-cloth img { width: min(490px, calc((100svh - var(--header) - 130px) * 0.9)); }
+  .hero-cloth .arch-frame { width: min(490px, calc((100svh - var(--header) - 130px) * 0.9)); }
 }
 
 /* Categories: two walls, side by side */
@@ -173,6 +173,10 @@ ul, ol { list-style: none; }
 .category:nth-child(2) h3 { color: var(--red-deep); }
 .category .go { margin-top: var(--s-100); text-decoration: underline; }
 .category img { width: min(100%, 480px); margin-top: var(--s-400); transition: transform 500ms var(--ease); transform-origin: 50% 100%; }
+.arched { aspect-ratio: 560 / 700; object-fit: cover; -webkit-mask: url("../assets/brand/arch.svg") center / 100% 100% no-repeat; mask: url("../assets/brand/arch.svg") center / 100% 100% no-repeat; }
+.arch-frame { display: block; padding: 6px 4px 0; background: var(--gold); -webkit-mask: url("../assets/brand/arch.svg") center / 100% 100% no-repeat; mask: url("../assets/brand/arch.svg") center / 100% 100% no-repeat; }
+.arch-frame img { width: 100%; }
+.category img.arched { width: min(78%, 375px); aspect-ratio: 500 / 550; }
 .category:hover img { transform: scale(1.03); }
 .category:focus-visible { outline-offset: -8px; }
 @media (min-width: 768px) { .categories { grid-template-columns: 1fr 1fr; } }
@@ -253,6 +257,7 @@ ul, ol { list-style: none; }
 .buy { display: grid; gap: var(--s-500); padding-bottom: var(--s-800); }
 .gallery { display: grid; gap: var(--s-100); min-width: 0; align-self: start; }
 .gallery > img { width: 100%; background: var(--sand); }
+.pictured { opacity: .8; }
 .thumbs { display: flex; gap: var(--s-100); }
 .thumbs button { flex: 0 1 88px; min-width: 0; padding: 0; border: 2px solid transparent; background: none; cursor: pointer; transition: border-color 300ms var(--ease); }
 .thumbs button:hover { border-color: var(--line); }

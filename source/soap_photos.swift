@@ -1,9 +1,9 @@
-// Turns the phone photos in images/soaps/ into the product pictures in assets/products/.
+// Cuts the soaps out of the phone photos in images/soaps/, ready for source/scenes (which photographs them on the thali).
 // The original photos are only read, never changed.
-// Run from the template4 folder:  swiftc -O source/soap_photos.swift -o /tmp/soap_photos && /tmp/soap_photos
+// Run from the template4 folder:  swiftc -O source/soap_photos.swift -o /tmp/soap_photos && mkdir -p /tmp/cut && /tmp/soap_photos /tmp/cut
 //
 // For each picture: trace the soap outline, lift off loose crumbs and shavings, even out the
-// room light, then stand the soap in the same arched niche the drawn pictures use.
+// room light. It also saves a plain preview of each soap in the drawn niche.
 import AppKit
 
 let ROOT = FileManager.default.currentDirectoryPath

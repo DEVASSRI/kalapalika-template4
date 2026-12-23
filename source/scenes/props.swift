@@ -24,17 +24,20 @@ func lathe(_ pr: [(Float, Float)], seg: Int = 160, smooth: Int = 5, wobble: Floa
 func ball(_ r: Float, _ n: Int = 24) -> Mesh { sheet(n, n/2) { u, v in let a = u*2 * .pi, b = v * .pi; return (V3(r*sin(b)*cos(a), r*sin(b)*sin(a), r*cos(b)), SIMD2(u,v)) } }
 
 func petal(_ L: Float, _ W: Float, cup: Float, curl: Float, _ r: inout Rand, notch: Float = 0.10) -> Mesh { let a = r.f(0,6), b = r.f(0,6), k = r.f(0.7,1.3), tw = r.f(-0.25,0.25)
-    return sheet(26, 26) { u, v in let x = u*2-1; let w = W*0.5*pow(sin(.pi*pow(v*0.88+0.045, 1.35)), 0.62)
+    return sheet(26, 26) { u, v in let x = u*2-1; let vv = v*0.985, rise = 0.16+0.84*pow(sin(.pi/2*min(vv/0.62,1)),1.25), tip = pow(max(1-pow(max(vv-0.62,0)/0.38,2.5),0),0.42), w = W*0.5*rise*tip
         let y = v*L*(1 - 0.10*x*x*v) - notch*L*exp(-x*x*14)*v*v; let edge = x*x*x*x*0.5+v*v*v*v*0.5
         let z = cup*W*0.5*x*x*sin(min(v*1.4,1) * .pi*0.5) + curl*L*(v*v*v) - curl*0.5*L*edge*abs(x) + 0.045*L*edge*sin(x*7+a)*k + 0.03*L*sin(v*8+b)*edge + tw*x*w*v*0.6
         return (V3(x*w, y, z), SIMD2(x, v)) } }
 /// Loose petals lying on something flat.
 func strewn(_ r: inout Rand, L: Float) -> Mesh { let flip: Float = r.f() < 0.35 ? 180 : 0
-    return petal(L*r.f(0.85,1.15), L*r.f(0.85,1.05), cup: r.f(0.22,0.55), curl: r.f(0.02,0.24), &r).turned(flip, V3(0,1,0)).turned(r.f(-9,9), V3(1,0,0)).turned(r.f(0,360)) }
-func roseBloom(_ R: Float, _ r: inout Rand) -> Mesh { var m = Mesh()
-    for i in 0..<34 { let t = Float(i)/33, ang = Float(i)*137.5 + r.f(-12,12), lean = 4 + 74*pow(t,1.25) + r.f(-5,5), L = R*(0.62+0.42*t)*r.f(0.93,1.07)
-        let p = petal(L, L*(0.80+0.30*t), cup: 0.95-0.55*t, curl: -(0.02+0.30*t), &r, notch: 0.05).map { V3($0.x, $0.z*1.0 + 0.02*R, $0.y) }     // stands up, hollow towards the middle
-        m.add(p.map { V3($0.x, -$0.y - 0.06*R*(0.3+t), $0.z) }.turned(lean, V3(1,0,0)).turned(ang).moved(0,0,-0.12*R*t)) }
+    return petal(L*r.f(0.8,1.15), L*r.f(0.95,1.2), cup: r.f(0.45,0.95), curl: r.f(0.12,0.42), &r).turned(flip, V3(0,1,0)).turned(r.f(-9,9), V3(1,0,0)).turned(r.f(0,360)) }
+func roseBloom(_ R: Float, _ r: inout Rand) -> Mesh { var m = Mesh()        // petals wrap a tight heart, then open and roll back at the rim
+    let N = 32; for i in 0..<N { let t = Float(i)/Float(N-1), ang = Float(i)*137.5 + r.f(-10,10), H = R*(1.0+0.12*t)*r.f(0.95,1.05), open = 0.08+0.95*pow(t,1.3), wide = 0.62+0.45*t, a = r.f(0,6)
+        m.add(sheet(30, 26) { u, v in let x = u*2-1, tip = pow(max(1-pow(max(v*0.985-0.55,0)/0.45,2.8),0),0.40), w = (0.30+0.70*sin(.pi/2*min(v/0.55,1)))*tip
+            let rad = R*(0.05 + open*0.52*pow(v,0.8) + 0.10*t) , arc = x*w*wide*1.25/(0.55+0.9*t)          // angle swept round the heart
+            let roll = R*0.20*(0.3+t)*pow(v,5), ruffle = 0.025*R*sin(x*6+a)*pow(v,3)
+            let rr = rad + roll + ruffle, z = H*(v*(1.08-0.48*pow(t,1.6)) - 0.16*(0.3+t)*pow(v,7) - 0.10*x*x*v)
+            return (V3(rr*sin(arc), -rr*cos(arc), z), SIMD2(x*0.8, v)) }.turned(ang).moved(0,0,-0.10*R*t)) }
     return m }
 func leaf(_ L: Float, _ r: inout Rand) -> Mesh { let c = r.f(-0.15,0.2); return sheet(16, 30) { u, v in let x = u*2-1, w = L*0.24*pow(sin(.pi*pow(v,0.8)),0.8)*(1+0.05*sin(v*70)); return (V3(x*w, v*L, abs(x)*w*0.45 + c*L*v*v + 0.02*L*sin(v*9+x*3)), SIMD2(x,v)) } }
 func clove(_ r: inout Rand) -> Mesh { var m = lathe([(0,0),(0.07,0.02),(0.09,0.3),(0.12,0.8),(0.17,1.12),(0.19,1.25),(0.10,1.32),(0,1.33)], seg: 18, smooth: 3, wobble: 0.08)
@@ -57,3 +60,14 @@ func boxFaces(_ w: Float, _ h: Float, _ d: Float) -> (front: Mesh, sides: Mesh) 
     let x = w/2, y = d/2; quad(V3(x+e,-y+e,0),V3(x+e,y,0),V3(x+e,y,h),V3(x+e,-y+e,h)); quad(V3(-x-e,-y+e,0),V3(-x-e,y,0),V3(-x-e,y,h),V3(-x-e,-y+e,h)); quad(V3(-x,-y+e,h+e),V3(x,-y+e,h+e),V3(x,y,h+e),V3(-x,y,h+e)); quad(V3(-x,y,0),V3(x,y,0),V3(x,y,h),V3(-x,y,h))
     for sx in [Float(-1),1] { s.add(sheet(6,6) { u, v in let a = u * .pi/2; return (V3(sx*(x+e*sin(a)), -y+e-e*cos(a), v*h), SIMD2(u,v)) }) }
     s.add(sheet(6,6) { u, v in let a = u * .pi/2; return (V3((v*2-1)*x, -y+e-e*cos(a), h+e*sin(a)), SIMD2(v,u)) }); return (front, s) }
+
+extension Mesh {
+    /// Let a loose piece come to rest the way gravity would: turn it until its middle is as low as it can get, so it lies on several points and not one.
+    func settled(_ r: inout Rand, reach: Float = 40) -> Mesh { let st = max(1, p.count/260); var q: [V3] = []; for i in stride(from: 0, to: p.count, by: st) { q.append(p[i]) }
+        let mid = q.reduce(V3.zero, +)/Float(q.count); q = q.map { $0-mid }; func low(_ o: simd_quatf) -> Float { var m: Float = 1e9; for a in q { m = min(m, o.act(a).z) }; return -m }
+        var o = simd_quatf(angle: 0, axis: V3(0,0,1)), h = low(o); for k in 0..<420 { let s = reach*pow(1-Float(k)/420, 2)+0.4, ax = V3(r.f(-1,1), r.f(-1,1), 0); if length(ax) < 0.05 { continue }; let t = simd_quatf(angle: r.f(-s,s) * .pi/180, axis: normalize(ax))*o, v = low(t); if v < h { h = v; o = t } }
+        return map { o.act($0-mid) } }
+}
+/// The flower shaped bar: six scallops, wider at the base. Measured from the phone photo.
+func flowerBar(_ x: Float, _ y: Float, _ phase: Float, _ k: Float = 1) -> Mesh { sheet(168, 26) { u, v in let t = u*2 * .pi, w = min(v/0.8, 1), top = v > 0.8 ? 1-(v-0.8)/0.2 : 1
+    let r = (4.60*(1-w)+2.77*w)*(1-(0.19*(1-w)+0.01*w)*pow(1-abs(cos(3*t+phase)),1.6))*top*k; return (V3(x+r*cos(t), y+r*sin(t), k*4.41*w), SIMD2(u,v)) } }
